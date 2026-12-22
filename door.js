@@ -25,8 +25,10 @@
     var word = field.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
     says.textContent = "...";
     try {
-      for (var n = 2; word && n < 8; n++) {
-        var z = await open(n, word);
+      var doors = ["2", "3", "4", "5", "6", "7"];
+      for (var c = 1; c < 13; c++) doors.push("c" + (c < 10 ? "0" : "") + c);
+      for (var i = 0; word && i < doors.length; i++) {
+        var n = doors[i], z = await open(n, word);
         if (z) {
           var a = document.createElement("a");
           a.href = URL.createObjectURL(new Blob([z], { type: "application/zip" }));
