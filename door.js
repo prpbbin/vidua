@@ -8,13 +8,15 @@
     }).then(function (b) { return new Uint8Array(b); });
   }
   async function open(n, word) {
-    var r = await fetch("sealed/" + n);
+    var r = await fetch("sealed/" + n, { headers: { Range: "bytes=0-47" } });
     if (!r.ok) return null;
-    var d = new Uint8Array(await r.arrayBuffer()), body = d.subarray(48);
+    var short = r.status === 206, d = new Uint8Array(await r.arrayBuffer());
     var key = await derive(text.encode(word), d.subarray(0, 16), 300000, 32);
     var probe = new Uint8Array(36); probe.set(key); probe.set(text.encode("mark"), 32);
     var mark = new Uint8Array(await S.digest("SHA-256", probe));
     for (var i = 0; i < 32; i++) if (mark[i] !== d[16 + i]) return null;
+    if (short) d = new Uint8Array(await (await fetch("sealed/" + n, { cache: "no-store" })).arrayBuffer());
+    var body = d.subarray(48);
     for (var p = 0, c = 0; p < body.length; p += 1048576, c++) {
       var part = body.subarray(p, p + 1048576), pad = await derive(key, text.encode(String(c)), 1, part.length);
       for (var j = 0; j < part.length; j++) part[j] ^= pad[j];
