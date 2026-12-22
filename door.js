@@ -1,0 +1,40 @@
+(function () {
+  var form = document.querySelector("form"), field = document.querySelector("input"), says = document.querySelector("output");
+  var text = new TextEncoder(), S = crypto.subtle;
+  function derive(secret, salt, rounds, bytes) {
+    return S.importKey("raw", secret, "PBKDF2", false, ["deriveBits"]).then(function (k) {
+      return S.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: salt, iterations: rounds }, k, bytes * 8);
+    }).then(function (b) { return new Uint8Array(b); });
+  }
+  async function open(n, word) {
+    var r = await fetch("sealed/" + n);
+    if (!r.ok) return null;
+    var d = new Uint8Array(await r.arrayBuffer()), body = d.subarray(48);
+    var key = await derive(text.encode(word), d.subarray(0, 16), 300000, 32);
+    var probe = new Uint8Array(36); probe.set(key); probe.set(text.encode("mark"), 32);
+    var mark = new Uint8Array(await S.digest("SHA-256", probe));
+    for (var i = 0; i < 32; i++) if (mark[i] !== d[16 + i]) return null;
+    for (var p = 0, c = 0; p < body.length; p += 1048576, c++) {
+      var part = body.subarray(p, p + 1048576), pad = await derive(key, text.encode(String(c)), 1, part.length);
+      for (var j = 0; j < part.length; j++) part[j] ^= pad[j];
+    }
+    return body;
+  }
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var word = field.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    says.textContent = "...";
+    try {
+      for (var n = 2; word && n < 7; n++) {
+        var z = await open(n, word);
+        if (z) {
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([z], { type: "application/zip" }));
+          a.download = n + ".zip"; a.textContent = "The door opens. Take this. Unpack it in rooms/" + n + "/";
+          says.textContent = ""; says.appendChild(a); return;
+        }
+      }
+    } catch (x) { says.textContent = "This door is stuck. Use the other one: python3 door.py"; return; }
+    says.textContent = "Nothing moves.";
+  });
+})();

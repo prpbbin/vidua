@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /letters/03.html
+Disallow: /letters/06.html
