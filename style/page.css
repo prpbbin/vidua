@@ -11,6 +11,7 @@ a{color:inherit;text-decoration:none;border-bottom:1px dotted #777}
 a:focus-visible,input:focus-visible{outline:1px solid #bbb;outline-offset:4px}
 ::selection{background:#c8c8c8;color:#111;-webkit-text-fill-color:#111}
 .logo{display:block;width:min(100%,640px);height:auto;margin:0 auto 9vh;mix-blend-mode:lighten}
+.door{display:block;width:min(42vw,150px);height:auto;margin:0 auto 3rem;mix-blend-mode:lighten}
 .even{background-image:linear-gradient(rgba(205,205,205,.65),rgba(205,205,205,.65)),url(ink.png)}
 .weak{-webkit-text-fill-color:rgb(84,84,84)}
 .out{text-decoration:line-through}

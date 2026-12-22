@@ -1,5 +1,6 @@
 (function () {
-  var form = document.querySelector("form"), field = document.querySelector("input"), says = document.querySelector("output");
+  var form = document.querySelector("form"), field = document.querySelector("input"), says = document.querySelector("output"), leaf = document.getElementById("d");
+  new Image().src = "style/door-open.png";
   var text = new TextEncoder(), S = crypto.subtle;
   function derive(secret, salt, rounds, bytes) {
     return S.importKey("raw", secret, "PBKDF2", false, ["deriveBits"]).then(function (k) {
@@ -23,7 +24,7 @@
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
     var word = field.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
-    says.textContent = "...";
+    says.textContent = "..."; leaf.src = "style/door-closed.png";
     try {
       var doors = ["2", "3", "4", "5", "6", "7"];
       for (var c = 1; c < 13; c++) doors.push("c" + (c < 10 ? "0" : "") + c);
@@ -33,7 +34,7 @@
           var a = document.createElement("a");
           a.href = URL.createObjectURL(new Blob([z], { type: "application/zip" }));
           a.download = n + ".zip"; a.textContent = "The door opens. Take this. Unpack it in rooms/" + n + "/";
-          says.textContent = ""; says.appendChild(a); return;
+          leaf.src = "style/door-open.png"; says.textContent = ""; says.appendChild(a); return;
         }
       }
     } catch (x) { says.textContent = "This door is stuck. Use the other one: python3 door.py"; return; }
