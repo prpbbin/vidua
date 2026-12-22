@@ -1,4 +1,5 @@
 @font-face{font-family:Office;src:url(type.woff2) format("woff2");font-display:block}
+@font-face{font-family:Office;src:url(type-ru.woff2) format("woff2");font-display:block;unicode-range:U+400-4FF,U+AB,U+BB,U+2116,U+2026}
 *{box-sizing:border-box}
 html{background:#111 url(paper.png);color:#d0d0d0;-webkit-text-size-adjust:100%}
 body{margin:0 auto;max-width:42rem;padding:14vh 1.4rem 22vh;font:1.06rem/1.85 Office,"Courier New",Courier,monospace;overflow-wrap:break-word}
@@ -12,7 +13,7 @@ a:focus-visible,input:focus-visible{outline:1px solid #bbb;outline-offset:4px}
 ::selection{background:#c8c8c8;color:#111;-webkit-text-fill-color:#111}
 .logo{display:block;width:min(100%,640px);height:auto;margin:0 auto 9vh;mix-blend-mode:lighten}
 .known{margin-top:5rem;opacity:.75}
-.door{display:block;width:min(42vw,150px);height:auto;margin:0 auto 3rem;mix-blend-mode:lighten}
+img.door{display:block;width:min(42vw,150px);height:auto;margin:0 auto 3rem;mix-blend-mode:lighten}
 .even{background-image:linear-gradient(rgba(205,205,205,.65),rgba(205,205,205,.65)),url(ink.png)}
 .weak{-webkit-text-fill-color:rgb(84,84,84)}
 .out{text-decoration:line-through}
