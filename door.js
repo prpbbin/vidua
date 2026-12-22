@@ -23,6 +23,11 @@
     }
     return body;
   }
+  async function known(word) {
+    var marks = (await (await fetch("steps.txt")).text()).trim().split(/\s+/), salt = marks.shift();
+    var key = await derive(text.encode(word), new Uint8Array(salt.match(/../g).map(function (h) { return parseInt(h, 16); })), 300000, 16);
+    return marks.indexOf(Array.from(key, function (b) { return (b < 16 ? "0" : "") + b.toString(16); }).join("")) >= 0;
+  }
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
     var word = field.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -39,6 +44,7 @@
           leaf.src = "style/door-open.png"; says.textContent = ""; says.appendChild(a); return;
         }
       }
+      if (word && await known(word)) { says.textContent = "True. But this is not the word for a door."; return; }
     } catch (x) { says.textContent = "This door is stuck. Use the other one: python3 door.py"; return; }
     says.textContent = "Nothing moves.";
   });

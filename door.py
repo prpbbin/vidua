@@ -24,6 +24,12 @@ def try_door(path, word):
     return bytes(out)
 
 
+def known(word):
+    """a step between two doors: yes or no, nothing else"""
+    salt, *marks = open(os.path.join(HERE, "steps.txt")).read().split()
+    return hashlib.pbkdf2_hmac("sha256", word.encode(), bytes.fromhex(salt), ROUNDS, 16).hex() in marks
+
+
 def main():
     words = " ".join(sys.argv[1:]) or input("? ")
     word = clean(words)
@@ -36,6 +42,9 @@ def main():
                 z.extractall(room)
             print("The door opens. rooms/%s/index.html" % number)
             return 0
+    if word and known(word):
+        print("True. But this is not the word for a door.")
+        return 0
     print("Nothing moves.")
     return 1
 
