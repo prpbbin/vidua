@@ -25,7 +25,7 @@
     var word = field.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
     says.textContent = "...";
     try {
-      for (var n = 2; word && n < 7; n++) {
+      for (var n = 2; word && n < 8; n++) {
         var z = await open(n, word);
         if (z) {
           var a = document.createElement("a");
