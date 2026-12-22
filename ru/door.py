@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The door. Запуск:  python3 ru/door.py     (потом набери то, что знаешь, английскими буквами)"""
+"""Дверь. Запуск:  python3 ru/door.py     (потом набери то, что знаешь, английскими буквами)"""
 import glob, hashlib, hmac, io, os, sys, zipfile
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
